@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply box-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-sans antialiased;
+    @apply bg-white text-gray-900;
+    @apply dark:bg-dark-50 dark:text-white;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+  .glass-card-light {
+    @apply bg-white/70 backdrop-blur-md border border-white/50 rounded-2xl shadow-lg;
+  }
+  .eco-btn {
+    @apply bg-eco-500 hover:bg-eco-400 text-white font-semibold px-6 py-3 rounded-full
+           transition-all duration-200 hover:shadow-[0_0_20px_rgba(34,197,94,0.4)]
+           active:scale-95;
+  }
+  .eco-btn-outline {
+    @apply border border-eco-500 text-eco-500 hover:bg-eco-500/10 font-semibold px-6 py-3
+           rounded-full transition-all duration-200 active:scale-95;
+  }
+  .section-label {
+    @apply text-eco-500 text-xs font-semibold uppercase tracking-widest;
+  }
+  .input-field {
+    @apply w-full bg-white/10 dark:bg-white/5 border border-white/20 dark:border-white/10
+           rounded-xl px-4 py-3 text-gray-900 dark:text-white placeholder-gray-400
+           focus:outline-none focus:border-eco-500 focus:ring-1 focus:ring-eco-500/50
+           transition-all duration-200;
+  }
+  .nav-link {
+    @apply text-gray-600 dark:text-gray-300 hover:text-eco-600 dark:hover:text-eco-400
+           font-medium transition-colors duration-200;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-eco-600/50 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-eco-500; }
+
+/* Earth glow animation */
+.earth-glow {
+  filter: drop-shadow(0 0 40px rgba(34, 197, 94, 0.5));
+  animation: earthPulse 4s ease-in-out infinite;
+}
+@keyframes earthPulse {
+  0%, 100% { filter: drop-shadow(0 0 30px rgba(34,197,94,0.4)); }
+  50% { filter: drop-shadow(0 0 70px rgba(34,197,94,0.8)); }
+}
+
+/* Particle canvas */
+.particles-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
